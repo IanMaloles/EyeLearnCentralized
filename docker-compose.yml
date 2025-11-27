@@ -9,11 +9,23 @@ services:
       - .:/var/www/html
     depends_on:
       - db
+      - python_service      # 👈 added here
     environment:
       - DB_HOST=db
       - DB_NAME=elearn_db
       - DB_USER=root
       - DB_PASS=rootpassword
+
+  python_service:
+    build:
+      context: .
+      dockerfile: python.Dockerfile   # 👈 use the Python Dockerfile
+    command: ["python", "python_services/eye_tracking_service.py"]
+    ports:
+      - "5000:5000"   # Optional: expose if you want to access it
+    volumes:
+      - .:/app        # makes changes auto-reflect in container
+    restart: always
 
   db:
     image: mysql:8.0
